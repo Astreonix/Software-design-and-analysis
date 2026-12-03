@@ -1,0 +1,4 @@
+service.CardPaymentMethod
+service.WalletPaymentMethod
+service.CashOnDeliveryPaymentMethod
+service.BankTransferPaymentMethod

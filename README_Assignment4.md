@@ -88,43 +88,51 @@ The implementation follows Assignment 3's class design and covers:
 
 ## Use-Case Diagram
 
+<p align="center">
+  <img src="diagrams/use-case-diagram.svg" alt="Food Ordering System Use-Case Diagram" width="850">
+</p>
+
 ```mermaid
 flowchart LR
-    Customer((Customer))
-    Staff((Restaurant Staff))
-    Rider((Delivery Staff))
-    Admin((Administrator))
-    Gateway((Payment Gateway))
+    C[Customer]
+    S[Restaurant Staff]
+    D[Delivery Staff]
+    A[Administrator]
+    P[Payment Gateway]
 
-    UC1[View Restaurants]
-    UC2[View Menu]
-    UC3[Manage Cart]
-    UC4[Place Order]
-    UC5[Make Payment]
-    UC6[Track Order]
-    UC7[Process Order]
-    UC8[Manage Menu]
-    UC9[Update Delivery Status]
-    UC10[View Assigned Deliveries]
+    R[View Restaurants]
+    M[View Menu]
+    K[Manage Cart]
+    O[Place Order]
+    PM[Make Payment]
+    T[Track Order]
+    PO[Process Order]
+    MM[Manage Menu]
+    UD[Update Delivery Status]
+    VD[View Assigned Deliveries]
 
-    Customer --> UC1
-    Customer --> UC2
-    Customer --> UC3
-    Customer --> UC4
-    Customer --> UC6
+    C --> R
+    C --> M
+    C --> K
+    C --> O
+    C --> T
 
-    UC4 --> UC5
-    UC5 --> Gateway
+    O --> PM
+    PM --> P
 
-    Staff --> UC7
-    Staff --> UC8
-    Rider --> UC9
-    Rider --> UC10
+    S --> PO
+    S --> MM
+    D --> UD
+    D --> VD
 ```
 
 ---
 
 ## Place-Order Activity Diagram
+
+<p align="center">
+  <img src="diagrams/place-order-activity.svg" alt="Place-Order Activity Diagram" width="850">
+</p>
 
 ```mermaid
 flowchart TD
@@ -151,6 +159,10 @@ flowchart TD
 
 ## Main UML Class Diagram
 
+<p align="center">
+  <img src="diagrams/class-diagram.svg" alt="Food Ordering System UML Class Diagram" width="850">
+</p>
+
 ```mermaid
 classDiagram
     class User {
@@ -162,7 +174,7 @@ classDiagram
         #String role
         +login() boolean
         +logout() void
-        +viewDashboard()* String
+        +viewDashboard() String
     }
 
     class Customer {
@@ -250,7 +262,7 @@ classDiagram
         -int paymentId
         -double amount
         -String paymentStatus
-        +process(double)* boolean
+        +process(double) boolean
         +refund() boolean
     }
 

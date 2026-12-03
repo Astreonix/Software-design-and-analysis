@@ -31,32 +31,20 @@ public class Customer extends User implements Trackable {
         role = "Customer";
     }
 
-    public void browseRestaurants(Restaurant[] restaurants) {
-        for (int i = 0; i < restaurants.length; i++) {
-            if (restaurants[i] != null) {
-                System.out.println(restaurants[i].getRestaurantId() + ". " + restaurants[i].getName());
-            }
-        }
-    }
-
     public Menu viewMenu(Restaurant restaurant) {
         return restaurant == null ? null : restaurant.getMenu();
     }
 
-    public Order placeOrder(Payment payment) {
-        if (cart.isEmpty()) {
-            return null;
+    public boolean canRecordOrder() {
+        return orderCount < orders.length;
+    }
+
+    public boolean recordOrder(Order order) {
+        if (order == null || !canRecordOrder()) {
+            return false;
         }
-        Order order = new Order(++orderCount, cart.getTotalAmount(), deliveryAddress);
-        if (payment != null && payment.process(cart.getTotalAmount())) {
-            order.updateStatus("Preparing");
-            if (orderCount < orders.length) {
-                orders[orderCount - 1] = order;
-            }
-            cart.clear();
-            return order;
-        }
-        return null;
+        orders[orderCount++] = order;
+        return true;
     }
 
     @Override

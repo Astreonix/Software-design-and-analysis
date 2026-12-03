@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#ffffff"/>
+  <text x="600" y="45" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold">Food Ordering System - UML Class Diagram</text>
+  <g font-family="Arial" font-size="15" fill="#111827">
+    <g transform="translate(480 80)">
+      <rect width="240" height="150" fill="#eaf2f8" stroke="#1f4e79" stroke-width="2"/>
+      <text x="120" y="28" text-anchor="middle" font-weight="bold">&lt;&lt;abstract&gt;&gt; User</text><line x1="0" y1="40" x2="240" y2="40" stroke="#1f4e79"/>
+      <text x="12" y="65">- userId: int</text><text x="12" y="88">- name: String</text><text x="12" y="111">- email: String</text>
+      <text x="12" y="138">+ viewDashboard(): String</text>
+    </g>
+    <g transform="translate(80 300)">
+      <rect width="250" height="145" fill="#dff1ff" stroke="#1f4e79" stroke-width="2"/>
+      <text x="125" y="28" text-anchor="middle" font-weight="bold">Customer</text><line x1="0" y1="40" x2="250" y2="40" stroke="#1f4e79"/>
+      <text x="12" y="65">- phone: String</text><text x="12" y="88">- deliveryAddress: String</text><text x="12" y="111">- cart: Cart</text>
+      <text x="12" y="137">+ placeOrder(): Order</text>
+    </g>
+    <g transform="translate(475 300)">
+      <rect width="250" height="145" fill="#dff1ff" stroke="#1f4e79" stroke-width="2"/>
+      <text x="125" y="28" text-anchor="middle" font-weight="bold">RestaurantStaff</text><line x1="0" y1="40" x2="250" y2="40" stroke="#1f4e79"/>
+      <text x="12" y="65">- staffCode: String</text><text x="12" y="88">- designation: String</text><text x="12" y="111">- onDuty: boolean</text>
+      <text x="12" y="137">+ processOrder(): boolean</text>
+    </g>
+    <g transform="translate(870 300)">
+      <rect width="250" height="145" fill="#dff1ff" stroke="#1f4e79" stroke-width="2"/>
+      <text x="125" y="28" text-anchor="middle" font-weight="bold">DeliveryStaff</text><line x1="0" y1="40" x2="250" y2="40" stroke="#1f4e79"/>
+      <text x="12" y="65">- vehicleType: String</text><text x="12" y="88">- isAvailable: boolean</text><text x="12" y="111">- currentArea: String</text>
+      <text x="12" y="137">+ updateStatus(): boolean</text>
+    </g>
+    <g transform="translate(80 540)">
+      <rect width="250" height="145" fill="#fff3cd" stroke="#8a6d3b" stroke-width="2"/>
+      <text x="125" y="28" text-anchor="middle" font-weight="bold">Restaurant</text><line x1="0" y1="40" x2="250" y2="40" stroke="#8a6d3b"/>
+      <text x="12" y="65">- restaurantId: int</text><text x="12" y="88">- name: String</text><text x="12" y="111">- isOpen: boolean</text><text x="12" y="137">- menu: Menu</text>
+    </g>
+    <g transform="translate(475 540)">
+      <rect width="250" height="145" fill="#fff3cd" stroke="#8a6d3b" stroke-width="2"/>
+      <text x="125" y="28" text-anchor="middle" font-weight="bold">Menu</text><line x1="0" y1="40" x2="250" y2="40" stroke="#8a6d3b"/>
+      <text x="12" y="65">- menuId: int</text><text x="12" y="88">- title: String</text><text x="12" y="111">- items: FoodItem[]</text>
+      <text x="12" y="137">+ addItem(): boolean</text>
+    </g>
+    <g transform="translate(870 540)">
+      <rect width="250" height="145" fill="#fff3cd" stroke="#8a6d3b" stroke-width="2"/>
+      <text x="125" y="28" text-anchor="middle" font-weight="bold">Cart</text><line x1="0" y1="40" x2="250" y2="40" stroke="#8a6d3b"/>
+      <text x="12" y="65">- cartId: int</text><text x="12" y="88">- totalAmount: double</text><text x="12" y="111">- items: CartItem[]</text>
+      <text x="12" y="137">+ calculateTotal(): double</text>
+    </g>
+  </g>
+  <g stroke="#374151" stroke-width="2" fill="none">
+    <line x1="205" y1="300" x2="600" y2="230"/><line x1="600" y1="300" x2="600" y2="230"/><line x1="995" y1="300" x2="600" y2="230"/>
+    <line x1="330" y1="612" x2="475" y2="612"/><polygon points="330,612 340,606 340,618" fill="#ffffff"/>
+    <line x1="205" y1="540" x2="205" y2="445"/>
+  </g>
+  <text x="600" y="780" text-anchor="middle" font-family="Arial" font-size="16" fill="#374151">UML relationships: hierarchical inheritance, Restaurant composition, and Customer/Cart association</text>
+</svg>
