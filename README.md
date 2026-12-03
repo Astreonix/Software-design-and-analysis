@@ -10,7 +10,6 @@
 | Semester | Fall 2026 |
 | Project | Food Ordering System |
 | GitHub repository | [Astreonix/Software-design-and-analysis](https://github.com/Astreonix/Software-design-and-analysis) |
-| Demo video | **Pending:** record and upload the required 1–2 minute video, then add a shareable link here and to page 1 of the report. |
 
 This is the continuation of the Food Ordering System from Assignments 1–4. Assignment 5 replaces the console menu with a Java Swing GUI and refactors the order/payment workflow around SOLID principles.
 
